@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniMate — مساعد الطالب الجامعي</title>
+    <meta name="description"
+        content="موقع مفيد للطلاب يساعدهم على تنظيم الدراسة، إنشاء خطة مذاكرة، إدارة المهام، وتتبع الاختبارات.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">UniMate 🎓</a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero">الرئيسية</a></li>
+                    <li><a href="#plan">الخطة</a></li>
+                    <li><a href="#tasks">المهام</a></li>
+                    <li><a href="#exams">الاختبارات</a></li>
+                    <li><a href="#templates">القوالب</a></li>
+                    <li><a href="#tools">الأدوات</a></li>
+                    <li><a href="#faq">الأسئلة</a></li>
+                    <li><a href="#contact">تواصل</a></li>
+                </ul>
+            </nav>
+
+            <div class="toolbar">
+                <button class="icon-btn" id="themeToggle" aria-label="تبديل الثيم">
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button class="btn btn-sm btn-secondary" id="exportBtn" title="تصدير البيانات">تصدير ⬇</button>
+                <label for="importFile" class="btn btn-sm btn-secondary" title="استيراد بيانات"
+                    style="cursor: pointer;">استيراد ⬆</label>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+
+                <button class="icon-btn mobile-menu-btn" id="menuToggle" aria-label="القائمة">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container fade-in-section">
+                <h1>نظّم دراستك…<br>وخلّك دائمًا متقدم خطوة 🚀</h1>
+                <p>يساعدك UniMate على بناء خطة مذاكرة، تتبع مهامك، وإدارة اختباراتك — كل شيء في مكان واحد وبخصوصية تامة.
+                </p>
+
+                <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 40px;">
+                    <a href="#plan" class="btn btn-primary">ابدأ الآن</a>
+                    <a href="#templates" class="btn btn-secondary">حمّل القوالب</a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="stats-tasks">0</span>
+                        <span class="stat-label">مهام مكتملة ✅</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stats-exam">--</span>
+                        <span class="stat-label">أيام على الاختبار ⏳</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stats-hours">0</span>
+                        <span class="stat-label">ساعات دراسة 📚</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study Plan Section -->
+        <section id="plan">
+            <div class="container fade-in-section">
+                <h2 class="section-title">📅 خطة المذاكرة</h2>
+                <p class="section-desc">أنشئ جدولك الدراسي الذكي في ثوانٍ لتحقيق أقصى إنتاجية.</p>
+
+                <div class="card">
+                    <div class="plan-builder">
+                        <form id="planForm" class="plan-form">
+                            <div>
+                                <label>اسم المادة</label>
+                                <input type="text" id="planSubject" placeholder="مثال: رياضيات 101" required>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <div style="flex: 1;">
+                                    <label>عدد الدروس</label>
+                                    <input type="number" id="planChapters" min="1" placeholder="10" required>
+                                </div>
+                                <div style="flex: 1;">
+                                    <label>الأيام المتبقية</label>
+                                    <input type="number" id="planDays" min="1" placeholder="5" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">إنشاء الخطة ✨</button>
+                        </form>
+
+                        <div class="plan-output" id="planOutput">
+                            <div style="text-align: center; color: var(--text-muted); padding: 40px;">
+                                لا توجد خطة حاليًا. ابدأ بإنشاء واحدة!
+                            </div>
+                            <!-- Dynamic Plan Listing Here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks Section -->
+        <section id="tasks">
+            <div class="container fade-in-section">
+                <h2 class="section-title">✅ إدارة المهام</h2>
+                <p class="section-desc">لا تدع أي واجب أو مشروع يفوتك. سجل مهامك ورتب أولوياتك.</p>
+
+                <div class="card">
+                    <form id="taskForm" class="tasks-controls">
+                        <input type="text" id="taskTitle" placeholder="اسم المهمة..." required
+                            style="flex: 2; min-width: 200px;">
+                        <select id="taskType" style="flex: 1; min-width: 120px;">
+                            <option value="مذاكرة">📚 مذاكرة</option>
+                            <option value="واجب">📝 واجب</option>
+                            <option value="مشروع">💡 مشروع</option>
+                            <option value="مراجعة">🔍 مراجعة</option>
+                        </select>
+                        <select id="taskPriority" style="flex: 1; min-width: 120px;">
+                            <option value="high">🔥 عالية</option>
+                            <option value="medium">⚡ متوسطة</option>
+                            <option value="low">☕ منخفضة</option>
+                        </select>
+                        <input type="date" id="taskDate" required style="flex: 1; min-width: 130px;">
+                        <button type="submit" class="btn btn-primary">إضافة +</button>
+                    </form>
+
+                    <div class="tasks-controls"
+                        style="border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 20px;">
+                        <button class="btn btn-sm btn-secondary" onclick="filterTasks('all')">الكل</button>
+                        <button class="btn btn-sm btn-secondary" onclick="filterTasks('active')">المتبقية</button>
+                        <button class="btn btn-sm btn-secondary" onclick="filterTasks('completed')">المكتملة</button>
+                        <input type="text" id="taskSearch" placeholder="بحث..." style="width: auto; margin-right: auto;"
+                            oninput="searchTasks(this.value)">
+                    </div>
+
+                    <div id="taskList" class="task-list">
+                        <!-- Dynamic Tasks -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exams Section -->
+        <section id="exams">
+            <div class="container fade-in-section">
+                <h2 class="section-title">⏳ الاختبارات والمواعيد</h2>
+                <p class="section-desc">تابع عدادك التنازلي للاختبارات القادمة واستعد لها جيدًا.</p>
+
+                <div id="nearestExamBox" class="countdown-box hidden">
+                    <h3>أقرب اختبار: <span id="nearestExamSubject">...</span></h3>
+                    <div class="countdown-timer" id="countdownTimer">00</div>
+                    <p>أيام متبقية</p>
+                </div>
+
+                <div class="card" style="margin-bottom: 30px;">
+                    <form id="examForm" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <input type="text" id="examSubject" placeholder="المادة" required style="flex: 2;">
+                        <input type="date" id="examDate" required style="flex: 1;">
+                        <input type="time" id="examTime" required style="flex: 1;">
+                        <button type="submit" class="btn btn-primary">حفظ الموعد 📌</button>
+                    </form>
+                </div>
+
+                <div id="examsList" class="exams-grid">
+                    <!-- Dynamic Exams Items -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section id="templates">
+            <div class="container fade-in-section">
+                <h2 class="section-title">📂 قوالب جاهزة</h2>
+                <p class="section-desc">وفر وقتك مع قوالب نصية جاهزة للاستخدام في تقاريرك وأبحاثك.</p>
+
+                <div class="templates-grid">
+                    <div class="card template-card">
+                        <span class="template-icon">📑</span>
+                        <h3>تقرير جامعي</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 10px 0;">هيكل مثالي لتقرير
+                            أكاديمي بمقدمة وخاتمة.</p>
+                        <button class="btn btn-sm btn-secondary" onclick="copyTemplate('report')">نسخ القالب 📋</button>
+                    </div>
+                    <div class="card template-card">
+                        <span class="template-icon">💡</span>
+                        <h3>خطة بحث</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 10px 0;">مقترح بحث مصغر يشمل
+                            المشكلة والأهداف.</p>
+                        <button class="btn btn-sm btn-secondary" onclick="copyTemplate('proposal')">نسخ القالب
+                            📋</button>
+                    </div>
+                    <div class="card template-card">
+                        <span class="template-icon">📚</span>
+                        <h3>توثيق مراجع</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 10px 0;">صيغة APA القياسية لتوثيق
+                            المصادر.</p>
+                        <button class="btn btn-sm btn-secondary" onclick="copyTemplate('references')">نسخ القالب
+                            📋</button>
+                    </div>
+                    <div class="card template-card">
+                        <span class="template-icon">📄</span>
+                        <h3>صفحة غلاف</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 10px 0;">بيانات الطالب والمادة
+                            بتنسيق رسمي.</p>
+                        <button class="btn btn-sm btn-secondary" onclick="copyTemplate('cover')">نسخ القالب 📋</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools">
+            <div class="container fade-in-section">
+                <h2 class="section-title">🛠️ أدوات سريعة</h2>
+                <p class="section-desc">أدوات صغيرة ومفيدة لإنجاز المهام الجانبية أثناء الدراسة.</p>
+
+                <div class="tools-grid">
+                    <!-- GPA Calc -->
+                    <div class="card">
+                        <h3>📊 حاسبة المعدل (GPA)</h3>
+                        <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+                            <input type="number" id="gpaHours" placeholder="عدد الساعات المنجزة" min="0">
+                            <input type="number" id="gpaPoints" placeholder="مجموع النقاط الحالي" min="0">
+                            <input type="number" id="gpaCurrentCredits" placeholder="ساعات هذا الفصل" min="0">
+                            <input type="number" id="gpaCurrentPoints" placeholder="نقاط هذا الفصل المتوقعة" min="0">
+                            <button class="btn btn-primary" onclick="calculateGPA()">احسب</button>
+                            <div id="gpaResult" style="margin-top: 10px; font-weight: bold; font-size: 1.2rem;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pomodoro -->
+                    <div class="card">
+                        <h3>🍅 مؤقت بومودورو</h3>
+                        <div class="timer-display" id="pomodoroTimer">25:00</div>
+                        <div class="timer-controls">
+                            <button class="btn btn-primary" onclick="startPomodoro()">ابدأ</button>
+                            <button class="btn btn-secondary" onclick="pausePomodoro()">إيقاف</button>
+                            <button class="btn btn-danger" onclick="resetPomodoro()">إعادة</button>
+                        </div>
+                    </div>
+
+                    <!-- Text Tools -->
+                    <div class="card">
+                        <h3>📝 محول النصوص</h3>
+                        <textarea id="textToolInput" rows="3" placeholder="أدخل النص هنا..."
+                            style="margin: 15px 0;"></textarea>
+                        <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                            <button class="btn btn-sm btn-secondary" onclick="cleanText()">إزالة الفراغات</button>
+                            <button class="btn btn-sm btn-secondary" onclick="textToUpper()">UPPERCASE</button>
+                            <button class="btn btn-sm btn-secondary" onclick="textToLower()">lowercase</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="container fade-in-section">
+                <h2 class="section-title">❓ الأسئلة الشائعة</h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            كيف أبدأ بخطة مذاكرة ناجحة؟
+                            <span>+</span>
+                        </button>
+                        <div class="accordion-body">
+                            ابدأ بتحديد المواد الأصعب، وقسمها على أيام الأسبوع. لا تضع جدولًا غير واقعي، بل خصص وقتًا
+                            للراحة والمراجعة.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            كيف أتجنب التسويف؟
+                            <span>+</span>
+                        </button>
+                        <div class="accordion-body">
+                            استخدم تقنية بومودورو (25 دقيقة عمل، 5 راحة). ابدأ بالمهمة الأصعب أولًا في يومك، وأبعد
+                            المشتتات مثل الهاتف.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            كم ساعة مذاكرة كافية؟
+                            <span>+</span>
+                        </button>
+                        <div class="accordion-body">
+                            الجودة أهم من الكم. 4 ساعات بتركيز أفضل من 8 ساعات مع تشتت. المعدل الطبيعي للطالب الجامعي
+                            3-5 ساعات يوميًا.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container fade-in-section">
+                <h2 class="section-title">✉️ تواصل معنا</h2>
+                <div class="card" style="max-width: 600px; margin: 0 auto;">
+                    <form onsubmit="event.preventDefault(); alert('شكرًا لتواصلك! (هذا نموذج تجريبي لا يعمل فعليًا)');">
+                        <div style="margin-bottom: 15px;">
+                            <label>الاسم</label>
+                            <input type="text" required>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label>البريد الإلكتروني</label>
+                            <input type="email" required>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label>الرسالة</label>
+                            <textarea rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>UniMate 🎓</h3>
+            <p>صُنع لمساعدة الطلاب على التنظيم والإنجاز</p>
+
+            <div class="social-links">
+                <a href="#">YouTube</a>
+                <a href="#">GitHub</a>
+                <a href="#">Twitter</a>
+            </div>
+
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 20px;">
+                © 2025 UniMate. جميع الحقوق محفوظة.<br>
+                <span dir="ltr">Developer by محمد الاسد</span>
+            </p>
+            <button class="btn btn-sm btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                style="margin-top: 20px;">العودة للأعلى ⬆</button>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
